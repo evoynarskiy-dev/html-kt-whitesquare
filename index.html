@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>whitesquare</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. HEADER -->
+  <header class="header">
+    <div class="container">
+
+      <!-- верхняя строка: логотип + поиск -->
+      <div class="topbar">
+        <a class="logo" href="#">
+          <span class="logo__mark"></span>
+          <span class="logo__text">whitesquare</span>
+        </a>
+
+        <form class="search" action="#">
+          <input class="search__input" type="text" placeholder="Search" aria-label="Search">
+          <button class="search__btn" type="submit">GO</button>
+        </form>
+      </div>
+
+      <!-- навигация: 8 пунктов -->
+      <nav class="nav">
+        <a class="nav__link nav__link--active" href="#">HOME</a>
+        <a class="nav__link" href="#">ABOUT US</a>
+        <a class="nav__link" href="#">SERVICES</a>
+        <a class="nav__link" href="#">PARTNERS</a>
+        <a class="nav__link" href="#">CUSTOMERS</a>
+        <a class="nav__link" href="#">PROJECTS</a>
+        <a class="nav__link" href="#">CAREERS</a>
+        <a class="nav__link" href="#">CONTACT</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- 2. HERO -->
+  <section class="hero">
+    <div class="container">
+
+      <div class="hero__banner">
+        <h1 class="hero__title">Lorem ipsum dolor sit amet, consectetur adipisicing elit</h1>
+        <p class="hero__subtitle">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      </div>
+
+      <div class="tabs">
+        <a class="tab tab--active" href="#"><span class="tab__num">1</span>Lorem ipsum dolor</a>
+        <a class="tab" href="#"><span class="tab__num">2</span>Consectetur adipisicing</a>
+        <a class="tab" href="#"><span class="tab__num">3</span>Eiusmod tempor</a>
+        <a class="tab" href="#"><span class="tab__num">4</span>Labore et dolore</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3-4. КОНТЕНТ -->
+  <section class="section">
+    <div class="container">
+
+      <!-- первый ряд: 2 колонки -->
+      <div class="row row--2">
+
+        <div class="col">
+          <h2 class="title">ABOUT WHITESQUARE</h2>
+          <div class="media">
+            <div class="thumb thumb--130"></div>
+            <div>
+              <p class="text">
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi doloremque
+                laboriosam voluptatem, quos nemo neque perspiciatis.
+              </p>
+              <a class="more" href="#">Read more</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <h2 class="title">A WORD FROM OUR CEO</h2>
+          <div class="media">
+            <div class="thumb thumb--130"></div>
+            <div>
+              <p class="quote">
+                "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet minima
+                dolorem rerum eos accusantium, nobis."
+              </p>
+              <p class="author">Yane Naumoski, CEO</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- второй ряд: 3 колонки -->
+      <div class="row row--3">
+
+        <div class="col">
+          <h2 class="title">SERVICES</h2>
+          <p class="text">
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi doloremque
+            laboriosam voluptatem, quos nemo neque perspiciatis.
+          </p>
+          <a class="more" href="#">Read more</a>
+        </div>
+
+        <div class="col">
+          <h2 class="title">OUR TEAMS</h2>
+          <div class="teams">
+
+            <article class="team">
+              <div class="thumb thumb--45"></div>
+              <div>
+                <h3 class="team__title">LOREM IPSUM</h3>
+                <p class="team__text">Lorem ipsum dolor sit amet<br>Consectetur adipisicing elit</p>
+              </div>
+            </article>
+
+            <article class="team">
+              <div class="thumb thumb--45"></div>
+              <div>
+                <h3 class="team__title">LOREM IPSUM</h3>
+                <p class="team__text">Amet minima dolorem rerum<br>Eos accusantium nobis</p>
+              </div>
+            </article>
+
+            <article class="team">
+              <div class="thumb thumb--45"></div>
+              <div>
+                <h3 class="team__title">LOREM IPSUM</h3>
+                <p class="team__text">Alias animi commodi<br>Doloremque laboriosam</p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <div class="col">
+          <h2 class="title">24/7/365 SUPPORT</h2>
+          <p class="text">
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet minima dolorem
+            rerum eos accusantium, nobis laboriosam.
+          </p>
+          <a class="more" href="#">Read more</a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. OUR CLIENTS -->
+  <section class="section clients">
+    <div class="container">
+      <h2 class="title">OUR CLIENTS</h2>
+
+      <div class="clients__grid">
+        <span class="client"></span>
+        <span class="client client--circle"></span>
+        <span class="client client--diamond"></span>
+        <span class="client client--ring"></span>
+        <span class="client client--triangle"></span>
+        <span class="client client--plus"></span>
+        <span class="client client--rounded"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER -->
+  <footer class="footer">
+    <div class="container footer__grid">
+
+      <div class="footer__col">
+        <h3 class="footer__title">TWITTER FEED</h3>
+        <p class="footer__date">23 oct</p>
+        <p class="footer__text">
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet minima dolorem
+          rerum eos accusantium, nobis laboriosam.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h3 class="footer__title">SITEMAP</h3>
+        <div class="sitemap">
+          <a class="footer__link" href="#">Home</a>
+          <a class="footer__link" href="#">About</a>
+          <a class="footer__link" href="#">Services</a>
+          <a class="footer__link" href="#">Partners</a>
+          <a class="footer__link" href="#">Support</a>
+          <a class="footer__link" href="#">Contact</a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h3 class="footer__title">SOCIAL NETWORKS</h3>
+        <div class="social">
+          <a class="social__item social__item--tw" href="#">tw</a>
+          <a class="social__item social__item--fb" href="#">fb</a>
+          <a class="social__item social__item--gp" href="#">gp</a>
+          <a class="social__item social__item--in" href="#">in</a>
+        </div>
+      </div>
+
+      <div class="footer__col footer__col--logo">
+        <a class="logo logo--light" href="#">
+          <span class="logo__mark"></span>
+          <span class="logo__text">whitesquare</span>
+        </a>
+        <p class="footer__copy">Copyright &copy; 2026 Whitesquare.</p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
+

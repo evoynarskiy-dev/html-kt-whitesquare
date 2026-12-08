@@ -1,0 +1,495 @@
+/* ==========================================================================
+   whitesquare — простая вёрстка макета на CSS Grid
+   Палитра: фон #f8f8f8 / акцент #29c5e6 / серая заглушка #e2e2e2
+   ========================================================================== */
+
+/* ---------- База ---------- */
+* {
+  box-sizing: border-box;
+}
+
+/* body — grid-контейнер: контент тянется, футер прижат к нижней границе окна */
+body {
+  display: grid;
+  /* header / hero / контент (растёт) / клиенты / footer */
+  grid-template-rows: auto auto 1fr auto auto;
+  min-height: 100vh;
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #4a4a4a;
+  background: #f8f8f8;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+/* Основной центрированный контейнер */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 10px;
+}
+
+/* ---------- 1. Header ---------- */
+.header {
+  padding-top: 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e2e2;
+}
+
+/* верхняя строка: 2 колонки — логотип и поиск */
+.topbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 0 18px;
+}
+
+/* логотип: квадрат и текст стоят рядом у левого края */
+.logo {
+  display: inline-grid;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: start;
+  gap: 10px;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.logo__mark {
+  width: 26px;
+  height: 26px;
+  background: #29c5e6;
+  border-radius: 4px;
+}
+
+/* форма поиска: input + кнопка GO */
+.search {
+  justify-self: end;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  width: 100%;
+  max-width: 300px;
+}
+
+.search__input {
+  padding: 7px 10px;
+  font: inherit;
+  color: #4a4a4a;
+  background: #f8f8f8;
+  border: 1px solid #dcdcdc;
+}
+
+.search__btn {
+  padding: 7px 16px;
+  font: inherit;
+  color: #ffffff;
+  background: #29c5e6;
+  border: 0;
+  cursor: pointer;
+}
+
+/* навигация: 8 равных колонок */
+.nav {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  background: #e2e2e2;
+}
+
+.nav__link {
+  padding: 12px 6px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.nav__link:hover {
+  background: #d6d6d6;
+}
+
+.nav__link--active,
+.nav__link--active:hover {
+  color: #ffffff;
+  background: #29c5e6;
+}
+
+/* ---------- 2. Hero ---------- */
+.hero {
+  padding-top: 24px;
+}
+
+.hero__banner {
+  padding: 40px 24px;
+  background: #e2e2e2;
+}
+
+.hero__title {
+  font-size: 32px;
+  font-weight: normal;
+  letter-spacing: 1px;
+}
+
+.hero__subtitle {
+  margin-top: 8px;
+  color: #6a6a6a;
+}
+
+/* полоса вкладок: 4 равные колонки */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.tab {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #6a6a6a;
+  background: #ededed;
+}
+
+.tab__num {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  color: #29c5e6;
+  background: #ffffff;
+}
+
+.tab--active {
+  color: #ffffff;
+  background: #29c5e6;
+}
+
+.tab--active .tab__num {
+  color: #29c5e6;
+}
+
+/* ---------- 3-4. Контент ---------- */
+.section {
+  padding: 32px 0;
+}
+
+.row {
+  display: grid;
+  gap: 24px;
+}
+
+.row--2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.row--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* заголовок секции: квадрат + текст + тонкая серая линия справа */
+.title {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 16px;
+  font-weight: normal;
+  letter-spacing: 1px;
+}
+
+.title::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: #29c5e6;
+}
+
+.title::after {
+  content: "";
+  height: 1px;
+  background: #dcdcdc;
+}
+
+/* блок «картинка + текст» */
+.media {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* серые квадраты-заглушки */
+.thumb {
+  background-color: #e2e2e2;
+  border: 1px solid #d5d5d5;
+  background-image:
+    linear-gradient(to bottom right, transparent 48%, #cccccc 50%, transparent 52%),
+    linear-gradient(to top right, transparent 48%, #cccccc 50%, transparent 52%);
+}
+
+.thumb--130 {
+  width: 130px;
+  height: 130px;
+}
+
+.thumb--45 {
+  width: 45px;
+  height: 45px;
+}
+
+.text {
+  margin-bottom: 10px;
+  color: #6a6a6a;
+}
+
+.quote {
+  margin-bottom: 10px;
+  font-style: italic;
+  color: #6a6a6a;
+}
+
+.author {
+  font-size: 12px;
+  color: #8a8a8a;
+}
+
+.more {
+  font-size: 13px;
+  color: #29c5e6;
+}
+
+.more:hover {
+  text-decoration: underline;
+}
+
+/* мини-карточки команды */
+.teams {
+  display: grid;
+  gap: 16px;
+}
+
+.team {
+  display: grid;
+  grid-template-columns: 45px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.team__title {
+  margin-bottom: 4px;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.team__text {
+  font-size: 12px;
+  color: #6a6a6a;
+}
+
+/* ---------- 5. OUR CLIENTS ---------- */
+.clients__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+/* 7 простых геометрических иконок-заглушек */
+.client {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  background: #d2d2d2;
+}
+
+.client--circle {
+  border-radius: 50%;
+}
+
+.client--diamond {
+  transform: rotate(45deg);
+}
+
+.client--ring {
+  background: transparent;
+  border: 12px solid #d2d2d2;
+  border-radius: 50%;
+}
+
+.client--triangle {
+  background: #d2d2d2;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.client--plus {
+  position: relative;
+  background: transparent;
+}
+
+.client--plus::before,
+.client--plus::after {
+  content: "";
+  position: absolute;
+  background: #d2d2d2;
+}
+
+.client--plus::before {
+  top: 26px;
+  left: 0;
+  width: 64px;
+  height: 12px;
+}
+
+.client--plus::after {
+  top: 0;
+  left: 26px;
+  width: 12px;
+  height: 64px;
+}
+
+.client--rounded {
+  border-radius: 18px;
+}
+
+/* ---------- 6. Footer ---------- */
+.footer {
+  margin-top: 16px;
+  padding: 32px 0;
+  color: #ffffff;
+  background: #7e7e7e;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  gap: 24px;
+}
+
+.footer__title {
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  font-size: 14px;
+  font-weight: normal;
+  letter-spacing: 1px;
+  border-bottom: 2px solid #29c5e6;
+}
+
+.footer__date {
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #e6e6e6;
+}
+
+.footer__text {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* карта сайта — 2 колонки ссылок */
+.sitemap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+}
+
+.footer__link {
+  font-size: 12px;
+}
+
+.footer__link:hover {
+  color: #29c5e6;
+}
+
+/* соцсети — сетка цветных квадратиков */
+.social {
+  display: grid;
+  grid-template-columns: repeat(4, 32px);
+  gap: 8px;
+}
+
+.social__item {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+  color: #ffffff;
+  border-radius: 4px;
+}
+
+.social__item--tw {
+  background: #29c5e6;
+}
+
+.social__item--fb {
+  background: #3b5998;
+}
+
+.social__item--gp {
+  background: #dd4b39;
+}
+
+.social__item--in {
+  background: #007bb5;
+}
+
+/* логотип и копирайт справа */
+.footer__col--logo {
+  display: grid;
+  justify-items: end;
+  align-content: start;
+  gap: 10px;
+}
+
+.logo--light .logo__mark {
+  background: #29c5e6;
+}
+
+.footer__copy {
+  font-size: 12px;
+  color: #e6e6e6;
+}
+
+/* ---------- Адаптив (упрощённо) ---------- */
+@media (max-width: 640px) {
+  .nav {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .row--2,
+  .row--3 {
+    grid-template-columns: 1fr;
+  }
+
+  .tabs {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .clients__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__col--logo {
+    justify-items: start;
+  }
+}
